@@ -6,8 +6,43 @@ USER_CONFIG="${HOME}/.config/dnf5-si/config"
 
 enabled="yes"
 
-if [ -r "$SYS_CONFIG" ]; then . "$SYS_CONFIG"; fi
-if [ -r "$USER_CONFIG" ]; then . "$USER_CONFIG"; fi
+# Safely parse a config file. Only the "enabled" key is recognized,
+# and only "yes" or "no" values are accepted. Other lines are ignored.
+# This avoids executing arbitrary shell code from the config file.
+parse_config() {
+    local file="$1"
+    [ -r "$file" ] || return 0
+
+    local line key value
+    while IFS= read -r line || [ -n "$line" ]; do
+        # Trim leading/trailing whitespace
+        line="${line#"${line%%[![:space:]]*}"}"
+        line="${line%"${line##*[![:space:]]}"}"
+
+        # Skip empty lines and comments
+        case "$line" in
+            ""|\#*) continue ;;
+        esac
+
+        # Split on the first '='
+        key="${line%%=*}"
+        value="${line#*=}"
+
+        # Trim key and value
+        key="${key//[[:space:]]/}"
+        value="${value//[[:space:]]/}"
+
+        if [ "$key" = "enabled" ]; then
+            case "$value" in
+                yes|no) enabled="$value" ;;
+                *) ;;  # ignore invalid values
+            esac
+        fi
+    done < "$file"
+}
+
+parse_config "$SYS_CONFIG"
+parse_config "$USER_CONFIG"
 
 if [ -n "${DNF5_SI_UNITS:-}" ]; then
     if [ "$DNF5_SI_UNITS" = "0" ]; then enabled="no"; else enabled="yes"; fi

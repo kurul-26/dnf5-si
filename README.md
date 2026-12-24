@@ -108,6 +108,26 @@ dnf5-si/
     └── dnf5_si_intercept.cpp
 ```
 
+## Supported versions
+
+Tested with:
+
+- Fedora 45
+- DNF5 5.4.x
+- libdnf5-cli 5.4.x
+
+The library intercepts the following C++ symbols from `libdnf5-cli`:
+
+- `_ZN7libdnf53cli5utils5units19format_size_alignedB5cxx11El`
+- `_ZN7libdnf53cli5utils5units7to_sizeEl`
+
+If DNF5 changes these symbols in a future major release, the library will
+need to be updated. You can check the symbols on your system with:
+
+```bash
+nm -D /usr/lib64/libdnf5-cli.so | grep -E "format_size_aligned|to_size"
+```
+
 ## Known limitations
 
 - The `LD_PRELOAD` interception depends on the C++ symbol names
