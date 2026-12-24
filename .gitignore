@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.o
+*.so
+*.a
+CMakeCache.txt
+CMakeFiles/
+
+# Downloaded packages
+*.rpm
+
+# Editor files
+*.swp
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
