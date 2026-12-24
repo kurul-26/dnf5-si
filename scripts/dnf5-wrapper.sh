@@ -15,27 +15,19 @@ parse_config() {
 
     local line key value
     while IFS= read -r line || [ -n "$line" ]; do
-        # Trim leading/trailing whitespace
         line="${line#"${line%%[![:space:]]*}"}"
         line="${line%"${line##*[![:space:]]}"}"
-
-        # Skip empty lines and comments
         case "$line" in
             ""|\#*) continue ;;
         esac
-
-        # Split on the first '='
         key="${line%%=*}"
         value="${line#*=}"
-
-        # Trim key and value
         key="${key//[[:space:]]/}"
         value="${value//[[:space:]]/}"
-
         if [ "$key" = "enabled" ]; then
             case "$value" in
                 yes|no) enabled="$value" ;;
-                *) ;;  # ignore invalid values
+                *) ;;
             esac
         fi
     done < "$file"
