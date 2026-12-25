@@ -22,6 +22,7 @@ sudo install -Dm755 "$LIB_SRC" "$LIB_DST"
 
 echo "Installing wrapper: $WRAPPER_DST"
 sudo install -Dm755 "$WRAPPER_SRC" "$WRAPPER_DST"
+echo "Installing wrapper: /usr/local/bin/dnf"
 sudo install -Dm755 "$WRAPPER_SRC" /usr/local/bin/dnf
 
 if [ -f "$CONFIG_DST" ]; then
