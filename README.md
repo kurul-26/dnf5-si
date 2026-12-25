@@ -23,11 +23,14 @@ would report.
    `libdnf5::cli::utils::units::format_size_aligned()` and
    `libdnf5::cli::utils::units::to_size()` via `LD_PRELOAD`, and reformats the
    sizes with decimal (SI) units.
-2. **`/usr/local/bin/dnf5`** — a wrapper script that sets `LD_PRELOAD` and
-   invokes the real `/usr/bin/dnf5`.
+2. **`/usr/local/bin/dnf5`** and **`/usr/local/bin/dnf`** — wrapper scripts
+   that set `LD_PRELOAD` and invoke the real `/usr/bin/dnf5`. Wrapping both
+   names ensures SI units apply whether you type `dnf5` or `dnf` (on
+   Fedora 41+, `/usr/bin/dnf` is a symlink to `dnf5`).
 
 Because `/usr/local/bin` comes before `/usr/bin` in the default `PATH`, users
-simply type `dnf5` and get SI units automatically, with no extra commands.
+simply type `dnf5` or `dnf` and get SI units automatically, with no extra
+commands.
 
 ## Installation
 
@@ -136,7 +139,8 @@ nm -D /usr/lib64/libdnf5-cli.so | grep -E "format_size_aligned|to_size"
   future major release, the library will need to be updated.
 - Commands invoked via `sudo` may bypass the wrapper if `sudo`'s `secure_path`
   does not include `/usr/local/bin`.
-- Only `dnf5` is wrapped. The legacy `dnf` (DNF4) command is unaffected.
+- DNF5 reports download speeds in bytes/second. `dnf5-si` only changes the
+  unit prefix (MiB/s → MB/s); it does not convert between bits and bytes.
 
 ## Disclaimer
 

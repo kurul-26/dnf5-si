@@ -9,6 +9,7 @@ if [ "$1" = "--purge" ]; then
 fi
 
 sudo rm -f /usr/local/bin/dnf5
+sudo rm -f /usr/local/bin/dnf
 sudo rm -f /usr/lib64/dnf5-si/libdnf5-si.so
 
 if [ "$PURGE" = "1" ]; then
